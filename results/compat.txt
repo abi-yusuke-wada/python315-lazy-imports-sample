@@ -1,0 +1,14 @@
+$ docker run --rm -v "$PWD":/w -w /w python:3.14-slim python app_lazy.py --version   # 3.14.10
+  File "/w/app_lazy.py", line 3
+    lazy import asyncio
+         ^^^^^^
+SyntaxError: invalid syntax
+
+$ docker run --rm -v "$PWD":/w -w /w python:3.15.2-slim python app_lazy.py --version
+1.0.0
+
+$ docker run --rm neta-lazy python app_compat.py
+lazy_import lazy_import
+
+$ docker run --rm neta-lazy sh -c 'python -X importtime app_compat.py 2>&1 >/dev/null | grep "^import time:" | grep -vc "self \[us\]"'
+46

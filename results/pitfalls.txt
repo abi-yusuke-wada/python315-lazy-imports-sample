@@ -1,0 +1,58 @@
+$ python p1_missing_module.py
+起動OK（ここまではエラーにならない）
+これから not_installed_pkg を使う
+Traceback (most recent call last):
+  File "/app/pitfalls/p1_missing_module.py", line 2, in <module>
+    lazy import not_installed_pkg
+ImportError: lazy import of 'not_installed_pkg' raised an exception during resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/pitfalls/p1_missing_module.py", line 12, in <module>
+    main()
+    ~~~~^^
+  File "/app/pitfalls/p1_missing_module.py", line 9, in main
+    not_installed_pkg.do_something()
+    ^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'not_installed_pkg'
+(exit=1)
+
+$ python p2_side_effect.py
+[side effect] plugins.hello が読み込まれました
+登録済みプラグイン: ['hello']
+(exit=0)
+
+$ python -X lazy_imports=all p2_side_effect.py
+登録済みプラグイン: []
+(exit=0)
+
+$ python -X lazy_imports=all p2_side_effect_filter.py
+[side effect] plugins.hello が読み込まれました
+登録済みプラグイン: ['hello']
+(exit=0)
+
+$ python p3_try_except.py
+  File "/app/pitfalls/p3_try_except.py", line 3
+    lazy import ujson as json
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: lazy import not allowed inside try/except blocks
+(exit=1)
+
+$ python p3_try_except_all.py
+ImportError を捕捉できた → try 内の import は eager のまま
+mode: normal
+(exit=0)
+
+$ python -X lazy_imports=all p3_try_except_all.py
+ImportError を捕捉できた → try 内の import は eager のまま
+mode: all
+(exit=0)
+
+$ python p4_in_function.py
+  File "/app/pitfalls/p4_in_function.py", line 3
+    lazy import json
+    ^^^^^^^^^^^^^^^^
+SyntaxError: lazy import not allowed inside functions
+(exit=1)
+

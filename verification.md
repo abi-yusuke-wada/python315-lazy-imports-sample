@@ -174,7 +174,8 @@ SyntaxError: lazy import not allowed inside functions
 生ログ: `results/compat.txt`
 
 - Python 3.14.10 で `app_lazy.py` を実行すると `SyntaxError: invalid syntax`（`lazy import asyncio` の行）になる。
-- `__lazy_modules__ = [...]` を書く方式（`app_compat.py`）なら、3.15 では通常の `import` 文のまま遅延される。`requests` と `Console` の型は `lazy_import` で、読み込まれたモジュールは 46 個だった。3.14 以前ではこの変数は単に無視される想定（公式ドキュメントの説明による。**3.14 での実行は未検証**）。
+- `__lazy_modules__ = [...]` を書く方式（`app_compat.py`）なら、3.15 では通常の `import` 文のまま遅延される。`requests` と `Console` の型は `lazy_import` で、読み込まれたモジュールは 46 個だった。3.14 以前ではこの変数は単に無視される（公式ドキュメントの説明による）。
+- Python 3.14.10 で `app_compat.py` を実行すると、エラーにならず `module type` と出力された。`__lazy_modules__` は無視され、通常の import として読み込まれる。同じコードを 3.14 と 3.15 の両方で動かせる。
 
 ## 未検証・注意事項
 

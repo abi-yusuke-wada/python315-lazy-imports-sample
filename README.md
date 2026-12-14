@@ -27,11 +27,11 @@ Python 3.15（2026-10-09 リリース）で入った `lazy import` を使うと�
 ## 再現手順
 
 ```bash
-docker build -t neta-lazy .
-docker run --rm neta-lazy python bench.py              # 起動時間
-docker run --rm neta-lazy python importtime_top.py     # 重い import の内訳
-docker run --rm -w /app/pitfalls neta-lazy python p1_missing_module.py
-docker run --rm -w /app/pitfalls neta-lazy python -X lazy_imports=all p2_side_effect.py
+docker build -t lazy-imports-sample .
+docker run --rm lazy-imports-sample python bench.py              # 起動時間
+docker run --rm lazy-imports-sample python importtime_top.py     # 重い import の内訳
+docker run --rm -w /app/pitfalls lazy-imports-sample python p1_missing_module.py
+docker run --rm -w /app/pitfalls lazy-imports-sample python -X lazy_imports=all p2_side_effect.py
 ```
 
 ## 結果サマリ
